@@ -228,24 +228,6 @@ import gratImg from "../assets/grat.png";
         pointer-events: none;
       }
 
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -2;
-        pointer-events: none;
-        background:
-          linear-gradient(rgba(161, 141, 127, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(161, 141, 127, 0.03) 1px, transparent 1px);
-        background-size: 32px 32px;
-        mask-image: linear-gradient(
-          to bottom,
-          black 0%,
-          black 54%,
-          transparent 100%
-        );
-      }
-
       html[data-theme="light"] .stack-plate,
       html[data-theme="light"] .iso-node {
         background: var(--surface-container-high);
@@ -284,12 +266,6 @@ import gratImg from "../assets/grat.png";
         border-color: var(--outline-variant);
         color: var(--primary);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      }
-
-      html[data-theme="light"] body::before {
-        background:
-          linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
       }
 
       a {
