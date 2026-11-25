@@ -228,9 +228,29 @@ import gratImg from "../assets/grat.png";
         pointer-events: none;
       }
 
-      html[data-theme="light"] .stack-plate,
-      html[data-theme="light"] .iso-node {
+      html[data-theme="light"] .stack-plate {
         background: var(--surface-container-high);
+      }
+
+      html[data-theme="light"] .workflow-panel {
+        background: var(--surface-container-low);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 1),
+          0 0 0 1px rgba(0, 0, 0, 0.05);
+      }
+
+      html[data-theme="light"] .workflow-head {
+        background: rgba(230, 215, 195, 0.28);
+      }
+
+      html[data-theme="light"] .workflow-step {
+        background: var(--surface-bright);
+        border-color: var(--outline-variant);
+      }
+
+      html[data-theme="light"] .workflow-meta {
+        background: rgba(201, 103, 21, 0.08);
+        border-color: rgba(201, 103, 21, 0.26);
       }
 
       html[data-theme="light"] .chip {
@@ -239,13 +259,6 @@ import gratImg from "../assets/grat.png";
 
       html[data-theme="light"] .project-media {
         background: var(--surface-container);
-      }
-
-      html[data-theme="light"] .iso-grid {
-        background:
-          linear-gradient(rgba(201, 103, 21, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(201, 103, 21, 0.04) 1px, transparent 1px),
-          var(--surface-container-lowest);
       }
 
       html[data-theme="light"] .button-primary {
@@ -1275,7 +1288,7 @@ import gratImg from "../assets/grat.png";
       .project-card,
       .timeline-card,
       .contact-panel,
-      .stack-map,
+      .workflow-panel,
       .skill-card {
         position: relative;
         border: var(--border-subtle);
@@ -1294,7 +1307,7 @@ import gratImg from "../assets/grat.png";
       html[data-theme="light"] .project-card,
       html[data-theme="light"] .timeline-card,
       html[data-theme="light"] .contact-panel,
-      html[data-theme="light"] .stack-map,
+      html[data-theme="light"] .workflow-panel,
       html[data-theme="light"] .skill-card {
         background: var(--surface-container-low);
         box-shadow:
@@ -1508,136 +1521,106 @@ import gratImg from "../assets/grat.png";
         box-shadow: var(--glow-amber);
       }
 
-      .stack-map {
+      .workflow-panel {
         overflow: hidden;
-        min-height: 520px;
+      }
+
+      .workflow-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--outline-variant);
+        background: rgba(15, 14, 13, 0.28);
+      }
+
+      .workflow-body {
         padding: 24px;
       }
 
-      .stack-map h3 {
-        position: relative;
-        z-index: 1;
-      }
-
-      .stack-map p {
-        position: relative;
-        z-index: 1;
-        margin-top: 12px;
+      .workflow-intro {
+        margin: 0 0 20px;
         color: var(--on-surface-variant);
+        font-size: 0.9375rem;
+        line-height: 1.6;
       }
 
-      .iso-stage {
-        position: relative;
-        min-height: 360px;
-        margin-top: 24px;
-        perspective: 900px;
-      }
-
-      .iso-grid {
-        position: absolute;
-        inset: 28px 0 0 0;
-        transform: rotateX(54deg) rotateZ(-24deg);
-        transform-origin: center;
-        border: 1px solid var(--outline-variant);
-        background:
-          linear-gradient(rgba(156, 175, 136, 0.14) 1px, transparent 1px),
-          linear-gradient(
-            90deg,
-            rgba(156, 175, 136, 0.14) 1px,
-            transparent 1px
-          ),
-          rgba(15, 14, 13, 0.4);
-        background-size: 32px 32px;
-      }
-
-      .iso-node {
-        position: absolute;
+      .workflow-steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
         display: grid;
-        min-width: 136px;
-        min-height: 72px;
-        align-content: center;
-        border: 1px solid rgba(217, 119, 36, 0.52);
-        border-radius: var(--radius-default);
-        padding: 12px;
-        background:
-          linear-gradient(
-            145deg,
-            rgba(217, 119, 36, 0.18),
-            rgba(29, 27, 26, 0.94)
-          ),
-          var(--surface-container);
-        box-shadow:
-          0 0 20px rgba(217, 119, 36, 0.1),
-          inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        transform: translateZ(0);
+        gap: 12px;
       }
 
-      .iso-node span {
+      .workflow-step {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 14px 16px;
+        padding: 16px 18px;
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--radius-md);
+        background: rgba(15, 14, 13, 0.42);
+        transition:
+          border-color 200ms var(--ease-premium),
+          transform 200ms var(--ease-premium);
+      }
+
+      .workflow-step:hover {
+        border-color: rgba(217, 119, 36, 0.5);
+        transform: translateX(2px);
+      }
+
+      .workflow-index {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 30px;
+        height: 28px;
+        border-radius: var(--radius-default);
+        border: 1px solid rgba(217, 119, 36, 0.34);
+        background: rgba(217, 119, 36, 0.1);
         color: var(--primary);
         font-family: var(--font-mono);
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
         font-weight: 700;
-        text-transform: uppercase;
+        margin-top: 1px;
       }
 
-      .iso-node b {
+      .workflow-main {
+        display: grid;
+        gap: 4px;
+      }
+
+      .workflow-main strong {
         color: var(--on-surface);
+        font-size: 0.95rem;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+
+      .workflow-main p {
+        margin: 0;
+        color: var(--on-surface-variant);
+        font-size: 0.85rem;
+        line-height: 1.55;
+      }
+
+      .workflow-meta {
+        display: inline-flex;
+        align-items: center;
+        align-self: center;
+        padding: 5px 10px;
+        border-radius: var(--radius-default);
+        border: 1px solid rgba(217, 119, 36, 0.3);
+        background: rgba(217, 119, 36, 0.08);
+        color: var(--primary);
         font-family: var(--font-mono);
-        font-size: 0.875rem;
-      }
-
-      .node-1 {
-        top: 24px;
-        left: 0;
-      }
-
-      .node-2 {
-        top: 120px;
-        right: 8px;
-      }
-
-      .node-3 {
-        bottom: 48px;
-        left: 24px;
-      }
-
-      .node-4 {
-        bottom: 0;
-        right: 32px;
-      }
-
-      .iso-link {
-        position: absolute;
-        height: 1px;
-        background: linear-gradient(
-          90deg,
-          rgba(230, 215, 195, 0),
-          rgba(230, 215, 195, 0.62),
-          rgba(230, 215, 195, 0)
-        );
-        transform-origin: left center;
-        box-shadow: var(--glow-amber);
-      }
-
-      .link-1 {
-        top: 96px;
-        left: 120px;
-        width: 44%;
-        transform: rotate(17deg);
-      }
-
-      .link-2 {
-        top: 184px;
-        left: 28%;
-        width: 44%;
-        transform: rotate(-23deg);
-      }
-
-      .link-3 {
-        bottom: 86px;
-        left: 164px;
-        width: 38%;
-        transform: rotate(10deg);
+        font-size: 0.7rem;
+        font-weight: 600;
+        white-space: nowrap;
       }
 
       .project-grid {
@@ -2078,9 +2061,24 @@ import gratImg from "../assets/grat.png";
         .timeline-card,
         .contact-panel,
         .card,
-        .skill-card,
-        .stack-map {
+        .skill-card {
           padding: 32px;
+        }
+
+        .workflow-body {
+          padding: 28px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .workflow-step {
+          grid-template-columns: auto minmax(0, 1fr);
+        }
+
+        .workflow-meta {
+          grid-column: 2;
+          justify-self: start;
+          margin-top: 2px;
         }
       }
 
@@ -2097,39 +2095,6 @@ import gratImg from "../assets/grat.png";
         .project-media img {
           height: auto;
           min-height: 0;
-        }
-
-        .iso-stage {
-          min-height: 480px; /* Increase height for vertical spacing */
-        }
-
-        .iso-node {
-          min-width: 120px;
-          padding: 10px;
-        }
-
-        .node-1 {
-          top: 0;
-          left: 0;
-        }
-
-        .node-2 {
-          top: 110px;
-          right: 0;
-        }
-
-        .node-3 {
-          top: 220px;
-          left: 0;
-        }
-
-        .node-4 {
-          top: 330px;
-          right: 0;
-        }
-
-        .iso-link {
-          display: none; /* Hide confusing links on mobile */
         }
       }
 
@@ -2279,25 +2244,19 @@ import gratImg from "../assets/grat.png";
       .map-tabs {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 24px;
-        border-bottom: 1px solid rgba(83, 68, 56, 0.72);
-        padding-bottom: 12px;
-      }
-
-      html[data-theme="light"] .map-tabs {
-        border-bottom-color: var(--outline-variant);
+        gap: 6px;
       }
 
       .map-tab {
         background: transparent;
-        border: none;
+        border: 1px solid transparent;
         color: var(--on-surface-variant);
         font-family: var(--font-mono);
-        font-size: 0.8125rem;
+        font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
-        padding: 8px 16px;
+        letter-spacing: 0.03em;
+        padding: 7px 14px;
         border-radius: var(--radius-default);
         cursor: pointer;
         transition: all 180ms var(--ease-premium);
@@ -2310,13 +2269,15 @@ import gratImg from "../assets/grat.png";
 
       .map-tab.active {
         color: var(--primary);
-        background: rgba(217, 119, 36, 0.12);
+        border-color: rgba(217, 119, 36, 0.36);
+        background: rgba(217, 119, 36, 0.14);
         box-shadow: inset 0 1px 0 rgba(255, 237, 223, 0.1);
       }
 
       html[data-theme="light"] .map-tab.active {
-        background: rgba(201, 103, 21, 0.08);
-        box-shadow: none;
+        background: var(--surface-bright);
+        border-color: rgba(201, 103, 21, 0.34);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       }
 
       .map-panel {
@@ -2325,6 +2286,18 @@ import gratImg from "../assets/grat.png";
 
       .map-panel.active {
         display: block;
+        animation: panelFadeIn 220ms var(--ease-premium);
+      }
+
+      @keyframes panelFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       @keyframes float {
@@ -2702,8 +2675,8 @@ import gratImg from "../assets/grat.png";
               Go, cloud, automation, APIs, and 3D tools.
             </h2>
             <p class="lead" data-i18n="stack.lead">
-              Go, Blender, UE5, Unity, Houdini, AWS, n8n, Gaea, Quixel, and
-              Substance 3D Painter.
+              Tools used across my projects — from backend services, containers,
+              and workflow automation to real-time 3D assets and OpenUSD.
             </p>
           </div>
 
@@ -2719,6 +2692,18 @@ import gratImg from "../assets/grat.png";
                     href="https://aws.amazon.com/"
                     target="_blank"
                     rel="noopener noreferrer">AWS</a
+                  >
+                  <a
+                    class="chip"
+                    href="https://kubernetes.io/"
+                    target="_blank"
+                    rel="noopener noreferrer">Kubernetes</a
+                  >
+                  <a
+                    class="chip"
+                    href="https://www.docker.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">Docker</a
                   >
                   <a
                     class="chip"
@@ -2763,6 +2748,12 @@ import gratImg from "../assets/grat.png";
                   >
                   <a
                     class="chip"
+                    href="https://ollama.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">Ollama</a
+                  >
+                  <a
+                    class="chip"
                     href="https://en.wikipedia.org/wiki/Orchestration_(computing)"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -2782,12 +2773,30 @@ import gratImg from "../assets/grat.png";
                     target="_blank"
                     rel="noopener noreferrer">Go</a
                   >
+                  <a
+                    class="chip"
+                    href="https://grpc.io/"
+                    target="_blank"
+                    rel="noopener noreferrer">gRPC</a
+                  >
+                  <a
+                    class="chip"
+                    href="https://wails.io/"
+                    target="_blank"
+                    rel="noopener noreferrer">Wails</a
+                  >
+                  <a
+                    class="chip"
+                    href="https://tauri.app/"
+                    target="_blank"
+                    rel="noopener noreferrer">Tauri</a
+                  >
                 </div>
               </article>
 
               <article class="skill-card reveal">
                 <div class="skill-topline">
-                  <h3 data-i18n="stack.data">Data / APIs</h3>
+                  <h3 data-i18n="stack.data">Data / Observability</h3>
                 </div>
                 <div class="skill-list">
                   <a
@@ -2795,6 +2804,24 @@ import gratImg from "../assets/grat.png";
                     href="https://www.python.org/"
                     target="_blank"
                     rel="noopener noreferrer">Python</a
+                  >
+                  <a
+                    class="chip"
+                    href="https://postgis.net/"
+                    target="_blank"
+                    rel="noopener noreferrer">PostGIS</a
+                  >
+                  <a
+                    class="chip"
+                    href="https://openusd.org/"
+                    target="_blank"
+                    rel="noopener noreferrer">OpenUSD</a
+                  >
+                  <a
+                    class="chip"
+                    href="https://grafana.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">Grafana</a
                   >
                 </div>
               </article>
@@ -2850,6 +2877,12 @@ import gratImg from "../assets/grat.png";
                 <div class="skill-list">
                   <a
                     class="chip"
+                    href="https://isocpp.org/"
+                    target="_blank"
+                    rel="noopener noreferrer">C++</a
+                  >
+                  <a
+                    class="chip"
                     href="https://react.dev/"
                     target="_blank"
                     rel="noopener noreferrer">React</a
@@ -2872,140 +2905,182 @@ import gratImg from "../assets/grat.png";
               </article>
             </div>
 
-            <div class="maps-container" style="position: relative">
-              <div class="map-tabs" role="tablist">
-                <button
-                  class="map-tab active"
-                  role="tab"
-                  aria-selected="true"
-                  aria-controls="map-infra"
-                  id="tab-infra"
-                  data-i18n="stack.mapTitle"
-                >
-                  Infrastructure stack map
-                </button>
-                <button
-                  class="map-tab"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="map-3d"
-                  id="tab-3d"
-                  data-i18n="about.graphicsTitle"
-                >
-                  3D / Technical Art
-                </button>
+            <aside class="workflow-panel reveal">
+              <div class="workflow-head">
+                <div class="map-tabs" role="tablist">
+                  <button
+                    class="map-tab active"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="map-infra"
+                    id="tab-infra"
+                    data-i18n="stack.tabInfra"
+                  >
+                    Backend / Cloud
+                  </button>
+                  <button
+                    class="map-tab"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="map-3d"
+                    id="tab-3d"
+                    data-i18n="stack.tab3d"
+                  >
+                    3D / OpenUSD
+                  </button>
+                </div>
               </div>
-              <div class="maps-content">
-                <aside
-                  class="stack-map reveal map-panel active"
+
+              <div class="workflow-body">
+                <div
+                  class="map-panel active"
                   id="map-infra"
                   role="tabpanel"
                   aria-labelledby="tab-infra"
                 >
-                  <div class="corner-cuts" aria-hidden="true"></div>
-                  <h3 id="stack-map-title" data-i18n="stack.mapTitle">
-                    Infrastructure stack map
-                  </h3>
-                  <p data-i18n="stack.mapCopy">
-                    Go services, AWS/n8n automation, API integration, and
-                    cost-aware decisions shaped by FinOps thinking.
+                  <p class="workflow-intro" data-i18n="stack.infraIntro">
+                    How I connect backend services, automation workflows,
+                    container deployments, and cost control across my projects.
                   </p>
-                  <div class="iso-stage" aria-hidden="true">
-                    <div class="iso-grid"></div>
-                    <div class="iso-link link-1"></div>
-                    <div class="iso-link link-2"></div>
-                    <div class="iso-link link-3"></div>
-                    <div class="iso-node node-1">
-                      <span data-i18n="map1.node1.label">Input</span><b
-                        data-i18n="map1.node1.value">APIs / requests</b
+                  <ol class="workflow-steps">
+                    <li class="workflow-step">
+                      <span class="workflow-index">01</span>
+                      <div class="workflow-main">
+                        <strong data-i18n="stack.infra1.title"
+                          >Services &amp; data ingestion</strong
+                        >
+                        <p data-i18n="stack.infra1.desc">
+                          Go and Python backends handling REST / gRPC traffic,
+                          market feeds, and geospatial queries in PostGIS.
+                        </p>
+                      </div>
+                      <span class="workflow-meta" data-i18n="stack.infra1.meta"
+                        >Gix · Oentike · Nequ3D</span
                       >
-                    </div>
-                    <div class="iso-node node-2">
-                      <span data-i18n="map1.node2.label">Process</span><b
-                        data-i18n="map1.node2.value">Go / n8n / RAG</b
+                    </li>
+                    <li class="workflow-step">
+                      <span class="workflow-index">02</span>
+                      <div class="workflow-main">
+                        <strong data-i18n="stack.infra2.title"
+                          >Process automation &amp; local AI</strong
+                        >
+                        <p data-i18n="stack.infra2.desc">
+                          n8n workflows, RAG matching across product catalogues,
+                          and offline Ollama agents where data privacy matters.
+                        </p>
+                      </div>
+                      <span class="workflow-meta" data-i18n="stack.infra2.meta"
+                        >SmartOffer · Nequ3D</span
                       >
-                    </div>
-                    <div class="iso-node node-3">
-                      <span data-i18n="map1.node3.label">Runtime</span><b
-                        data-i18n="map1.node3.value">AWS / DigitalOcean</b
+                    </li>
+                    <li class="workflow-step">
+                      <span class="workflow-index">03</span>
+                      <div class="workflow-main">
+                        <strong data-i18n="stack.infra3.title"
+                          >Containers &amp; cloud runtime</strong
+                        >
+                        <p data-i18n="stack.infra3.desc">
+                          Dockerized workloads, Kubernetes clusters, and AWS or
+                          DigitalOcean environments sized to the workload.
+                        </p>
+                      </div>
+                      <span class="workflow-meta" data-i18n="stack.infra3.meta"
+                        >AWS · K8s · Docker</span
                       >
-                    </div>
-                    <div class="iso-node node-4">
-                      <span data-i18n="map1.node4.label">Control</span><b
-                        data-i18n="map1.node4.value">FinOps / reliability</b
+                    </li>
+                    <li class="workflow-step">
+                      <span class="workflow-index">04</span>
+                      <div class="workflow-main">
+                        <strong data-i18n="stack.infra4.title"
+                          >Observability &amp; FinOps</strong
+                        >
+                        <p data-i18n="stack.infra4.desc">
+                          Metrics and logs via Prometheus, Grafana, Loki, and
+                          Datadog paired with FOCUS FinOps cost awareness.
+                        </p>
+                      </div>
+                      <span class="workflow-meta" data-i18n="stack.infra4.meta"
+                        >Gix · Honeypot</span
                       >
-                    </div>
-                  </div>
-                </aside>
+                    </li>
+                  </ol>
+                </div>
 
-                <aside
-                  class="stack-map reveal map-panel"
+                <div
+                  class="map-panel"
                   id="map-3d"
                   role="tabpanel"
                   aria-labelledby="tab-3d"
                 >
-                  <div class="corner-cuts" aria-hidden="true"></div>
-
-                  <h3 id="stack-map-title-2" data-i18n="about.graphicsTitle">
-                    3D / Technical Art
-                  </h3>
-                  <p data-i18n="about.graphicsCopy">
-                    Production experience optimizing 3D assets for Unity. I
-                    bring the same attention to performance, resource limits,
-                    and technical requirements to backend and cloud projects.
+                  <p class="workflow-intro" data-i18n="stack.3dIntro">
+                    From production-ready game assets and procedural biomes to
+                    OpenUSD digital twins and real-time viewers.
                   </p>
-                  <div
-                    class="iso-stage"
-                    aria-hidden="true"
-                    style="min-height: 280px"
-                  >
-                    <div class="iso-grid" style="inset: 12px 0 0 0"></div>
-                    <div
-                      class="iso-link link-1"
-                      style="
-                        transform: rotate(20deg);
-                        top: 120px;
-                        left: 100px;
-                        width: 30%;
-                      "
-                    >
-                    </div>
-                    <div
-                      class="iso-link link-2"
-                      style="
-                        transform: rotate(-15deg);
-                        top: 160px;
-                        left: 40%;
-                        width: 40%;
-                      "
-                    >
-                    </div>
-
-                    <div class="iso-node node-1" style="top: 20px; left: 10px">
-                      <span data-i18n="map2.node1.label">Modeling</span><b
-                        data-i18n="map2.node1.value">Blender / Houdini</b
+                  <ol class="workflow-steps">
+                    <li class="workflow-step">
+                      <span class="workflow-index">01</span>
+                      <div class="workflow-main">
+                        <strong data-i18n="stack.3d1.title"
+                          >Modeling &amp; procedural tools</strong
+                        >
+                        <p data-i18n="stack.3d1.desc">
+                          Hard-surface and environment assets in Blender, Gaea
+                          terrains, and Houdini HDA tools for scattering.
+                        </p>
+                      </div>
+                      <span class="workflow-meta" data-i18n="stack.3d1.meta"
+                        >Blender · Houdini · Gaea</span
                       >
-                    </div>
-                    <div
-                      class="iso-node node-2"
-                      style="top: 100px; right: 20px"
-                    >
-                      <span data-i18n="map2.node2.label">Texturing</span><b
-                        data-i18n="map2.node2.value">Substance 3D</b
+                    </li>
+                    <li class="workflow-step">
+                      <span class="workflow-index">02</span>
+                      <div class="workflow-main">
+                        <strong data-i18n="stack.3d2.title"
+                          >PBR materials &amp; texture compression</strong
+                        >
+                        <p data-i18n="stack.3d2.desc">
+                          Normal-map baking, UV cleanup, and PBR texturing in
+                          Substance 3D Painter plus NVIDIA RTX NTC for scans.
+                        </p>
+                      </div>
+                      <span class="workflow-meta" data-i18n="stack.3d2.meta"
+                        >Substance 3D · RTX NTC</span
                       >
-                    </div>
-                    <div
-                      class="iso-node node-3"
-                      style="bottom: 20px; left: 40px"
-                    >
-                      <span data-i18n="map2.node3.label">Engine</span><b
-                        data-i18n="map2.node3.value">UE5 / Unity</b
+                    </li>
+                    <li class="workflow-step">
+                      <span class="workflow-index">03</span>
+                      <div class="workflow-main">
+                        <strong data-i18n="stack.3d3.title"
+                          >Runtime budgets &amp; OpenUSD layers</strong
+                        >
+                        <p data-i18n="stack.3d3.desc">
+                          Low-poly topology, LOD chains, collision meshes, and
+                          layered OpenUSD scene composition with annotations.
+                        </p>
+                      </div>
+                      <span class="workflow-meta" data-i18n="stack.3d3.meta"
+                        >Simplicity Games · Nequ3D</span
                       >
-                    </div>
-                  </div>
-                </aside>
+                    </li>
+                    <li class="workflow-step">
+                      <span class="workflow-index">04</span>
+                      <div class="workflow-main">
+                        <strong data-i18n="stack.3d4.title"
+                          >Engines &amp; custom rendering</strong
+                        >
+                        <p data-i18n="stack.3d4.desc">
+                          Integration in Unity and Unreal Engine 5, a C++/OpenGL
+                          renderer, and hybrid Mesh / 3DGS WebGL2 inspection.
+                        </p>
+                      </div>
+                      <span class="workflow-meta" data-i18n="stack.3d4.meta"
+                        >Unity · UE5 · GRATS</span
+                      >
+                    </li>
+                  </ol>
+                </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -3081,18 +3156,18 @@ import gratImg from "../assets/grat.png";
 
             <article class="project-card reveal">
               <div class="project-media">
-                <Image src={nequ3dImg} alt="Nequ3D platform" loading="lazy" />
+                <Image src={nequ3dImg} alt="Nequ3D Building Renovation Digital Twin dashboard" loading="lazy" />
               </div>
               <div class="project-content">
                 <div class="project-top">
                   <p class="eyebrow"><span data-i18n="projects.project">Project</span> / 03</p>
                   <h3>Nequ3D</h3>
-                  <p class="project-summary" data-i18n="project.nequ3d.summary">An analytics platform processing reality capture data into OpenUSD scenes using NVIDIA RTX Neural Texture Compression.</p>
+                  <p class="project-summary" data-i18n="project.nequ3d.summary">Turns Reality Scan captures into an OpenUSD Building Renovation Digital Twin with hybrid Mesh/3DGS inspection and NVIDIA RTX Neural Texture Compression.</p>
                 </div>
                 <dl class="project-facts">
                   <div class="fact"><dt data-i18n="projects.role">Role</dt><dd data-i18n="project.nequ3d.role">OpenUSD Edge-to-Core Pipeline</dd></div>
-                  <div class="fact"><dt data-i18n="projects.constraint">Constraint</dt><dd data-i18n="project.nequ3d.constraint">Spatial scanning data (LiDAR) processing requires memory optimization, a high-performance backend, and offline analytical tools.</dd></div>
-                  <div class="fact fact-wide"><dt data-i18n="projects.impact">Impact</dt><dd data-i18n="project.nequ3d.impact">Demonstrates 3D systems architecture: Go backend, OpenUSD/Python processing, Wails analytics, and local LLM assistance for reporting.</dd></div>
+                  <div class="fact"><dt data-i18n="projects.constraint">Constraint</dt><dd data-i18n="project.nequ3d.constraint">Dense 3D building scans require heavy VRAM reduction, verifiable file integrity, and local-first analysis without sending interior captures to cloud APIs.</dd></div>
+                  <div class="fact fact-wide"><dt data-i18n="projects.impact">Impact</dt><dd data-i18n="project.nequ3d.impact">Combines a Go/Wails desktop viewer (measurements, XYZ sections, USD annotation layers) with a GPU Python/gRPC core, MinIO storage, and a local Ollama renovation agent with Omniverse Kit export.</dd></div>
                 </dl>
                 <div class="project-footer">
                   <a class="project-link" href="https://github.com/Niutaq/Nequ3D" target="_blank" rel="noopener noreferrer">
@@ -3502,28 +3577,51 @@ import gratImg from "../assets/grat.png";
             "stack.eyebrow": "Skills / Stack",
             "stack.title": "Go, cloud, automation, APIs, and 3D tools.",
             "stack.lead":
-              "Go, Blender, UE5, Unity, Houdini, AWS, n8n, Gaea, Quixel, and Substance 3D Painter.",
+              "Tools used across my projects — from backend services, containers, and workflow automation to real-time 3D assets and OpenUSD.",
             "stack.cloud": "Cloud",
             "stack.automation": "Automation",
             "stack.backend": "Backend / Systems",
-            "stack.data": "Data / APIs",
+            "stack.data": "Data / Observability",
             "stack.graphics": "Runtime Graphics",
             "stack.academic": "Academic Range",
-            "stack.projectEvidence": "Project evidence",
-            "stack.strong": "Strong",
-            "stack.workflowDepth": "Workflow depth",
-            "stack.active": "Active",
-            "stack.systemsRange": "Systems range",
-            "stack.broad": "Broad",
-            "stack.integrationProof": "Integration proof",
-            "stack.live": "Live",
-            "stack.productionGrounding": "Production grounding",
-            "stack.verified": "Verified",
-            "stack.learningVelocity": "Learning velocity",
-            "stack.ongoing": "Ongoing",
-            "stack.mapTitle": "Infrastructure stack map",
-            "stack.mapCopy":
-              "Go services, AWS/n8n automation, API integration, and cost-aware decisions shaped by FinOps thinking.",
+            "stack.tabInfra": "Backend / Cloud",
+            "stack.tab3d": "3D / OpenUSD",
+            "stack.infraIntro":
+              "How I connect backend services, automation workflows, container deployments, and cost control across my projects.",
+            "stack.infra1.title": "Services & data ingestion",
+            "stack.infra1.desc":
+              "Go and Python backends handling REST / gRPC traffic, market feeds, and geospatial queries in PostGIS.",
+            "stack.infra1.meta": "Gix · Oentike · Nequ3D",
+            "stack.infra2.title": "Process automation & local AI",
+            "stack.infra2.desc":
+              "n8n workflows, RAG matching across product catalogues, and offline Ollama agents where data privacy matters.",
+            "stack.infra2.meta": "SmartOffer · Nequ3D",
+            "stack.infra3.title": "Containers & cloud runtime",
+            "stack.infra3.desc":
+              "Dockerized workloads, Kubernetes clusters, and AWS or DigitalOcean environments sized to the workload.",
+            "stack.infra3.meta": "AWS · K8s · Docker",
+            "stack.infra4.title": "Observability & FinOps",
+            "stack.infra4.desc":
+              "Metrics and logs via Prometheus, Grafana, Loki, and Datadog paired with FOCUS FinOps cost awareness.",
+            "stack.infra4.meta": "Gix · Honeypot",
+            "stack.3dIntro":
+              "From production-ready game assets and procedural biomes to OpenUSD digital twins and real-time viewers.",
+            "stack.3d1.title": "Modeling & procedural tools",
+            "stack.3d1.desc":
+              "Hard-surface and environment assets in Blender, Gaea terrains, and Houdini HDA tools for scattering.",
+            "stack.3d1.meta": "Blender · Houdini · Gaea",
+            "stack.3d2.title": "PBR materials & texture compression",
+            "stack.3d2.desc":
+              "Normal-map baking, UV cleanup, and PBR texturing in Substance 3D Painter plus NVIDIA RTX NTC for scans.",
+            "stack.3d2.meta": "Substance 3D · RTX NTC",
+            "stack.3d3.title": "Runtime budgets & OpenUSD layers",
+            "stack.3d3.desc":
+              "Low-poly topology, LOD chains, collision meshes, and layered OpenUSD scene composition with annotations.",
+            "stack.3d3.meta": "Simplicity Games · Nequ3D",
+            "stack.3d4.title": "Engines & custom rendering",
+            "stack.3d4.desc":
+              "Integration in Unity and Unreal Engine 5, a C++/OpenGL renderer, and hybrid Mesh / 3DGS WebGL2 inspection.",
+            "stack.3d4.meta": "Unity · UE5 · GRATS",
             "projects.eyebrow": "Selected Projects",
             "projects.title":
               "Systems, automation, renderers, and simulations.",
@@ -3570,12 +3668,12 @@ import gratImg from "../assets/grat.png";
             "project.sand.impact":
               "Shows simulation thinking, compute efficiency, and believable behavior under motion.",
             "project.nequ3d.summary":
-              "An analytics platform processing reality capture data into OpenUSD scenes using NVIDIA RTX Neural Texture Compression.",
+              "Turns Reality Scan captures into an OpenUSD Building Renovation Digital Twin with hybrid Mesh/3DGS inspection and NVIDIA RTX Neural Texture Compression.",
             "project.nequ3d.role": "OpenUSD Edge-to-Core Pipeline",
             "project.nequ3d.constraint":
-              "Spatial scanning data (LiDAR) processing requires memory optimization, a high-performance backend, and offline analytical tools.",
+              "Dense 3D building scans require heavy VRAM reduction, verifiable file integrity, and local-first analysis without sending interior captures to cloud APIs.",
             "project.nequ3d.impact":
-              "Demonstrates 3D systems architecture: Go backend, OpenUSD/Python processing, Wails analytics, and local LLM assistance for reporting.",
+              "Combines a Go/Wails desktop viewer (measurements, XYZ sections, USD annotation layers) with a GPU Python/gRPC core, MinIO storage, and a local Ollama renovation agent with Omniverse Kit export.",
             "project.oentike.summary":
               "Local mushroom-conditions helper for Polish forests: explainable scores, a coarse seasonal map, and an offline atlas.",
             "project.oentike.role": "Full-Stack Development",
@@ -3698,28 +3796,51 @@ import gratImg from "../assets/grat.png";
             "stack.eyebrow": "Umiejętności / Stack",
             "stack.title": "Go, chmura, automatyzacja, API i narzędzia 3D.",
             "stack.lead":
-              "Go, Blender, UE5, Unity, Houdini, AWS, n8n, Gaea, Quixel i Substance 3D Painter.",
+              "Narzędzia używane w moich projektach — od usług backendowych, kontenerów i automatyzacji procesów po grafikę czasu rzeczywistego i OpenUSD.",
             "stack.cloud": "Chmura",
             "stack.automation": "Automatyzacja",
             "stack.backend": "Backend / Systemy",
-            "stack.data": "Dane / API",
+            "stack.data": "Dane / Obserwowalność",
             "stack.graphics": "Grafika runtime",
             "stack.academic": "Zakres akademicki",
-            "stack.projectEvidence": "Dowód projektowy",
-            "stack.strong": "Mocny",
-            "stack.workflowDepth": "Workflow",
-            "stack.active": "Aktywny",
-            "stack.systemsRange": "Zakres systemów",
-            "stack.broad": "Szeroki",
-            "stack.integrationProof": "Integracje",
-            "stack.live": "Praktyka",
-            "stack.productionGrounding": "Produkcja",
-            "stack.verified": "Potwierdzone",
-            "stack.learningVelocity": "Rozwój",
-            "stack.ongoing": "Trwa",
-            "stack.mapTitle": "Mapa infrastruktury",
-            "stack.mapCopy":
-              "Usługi w Go, automatyzacje AWS/n8n, integracje API i decyzje kosztowe kształtowane przez myślenie FinOps.",
+            "stack.tabInfra": "Backend / Chmura",
+            "stack.tab3d": "Grafika 3D / OpenUSD",
+            "stack.infraIntro":
+              "Jak w praktyce łączę usługi backendowe, automatyzację procesów, kontenery i kontrolę kosztów utrzymania.",
+            "stack.infra1.title": "Usługi i przetwarzanie danych",
+            "stack.infra1.desc":
+              "Backend w Go i Pythonie obsługujący ruch REST / gRPC, dane rynkowe oraz zapytania geoprzestrzenne w PostGIS.",
+            "stack.infra1.meta": "Gix · Oentike · Nequ3D",
+            "stack.infra2.title": "Automatyzacja procesów i lokalne AI",
+            "stack.infra2.desc":
+              "Przepływy w n8n, dopasowywanie produktów przez RAG oraz lokalni agenci Ollama tam, gdzie liczy się prywatność danych.",
+            "stack.infra2.meta": "SmartOffer · Nequ3D",
+            "stack.infra3.title": "Kontenery i środowiska chmurowe",
+            "stack.infra3.desc":
+              "Kontenery Docker, klastry Kubernetes oraz wdrożenia na AWS i DigitalOcean dobierane do skali zadania.",
+            "stack.infra3.meta": "AWS · K8s · Docker",
+            "stack.infra4.title": "Obserwowalność i FinOps",
+            "stack.infra4.desc":
+              "Metryki i logi w Prometheusie, Grafanie, Loki i Datadog połączone z kontrolą kosztów według zasad FOCUS FinOps.",
+            "stack.infra4.meta": "Gix · Honeypot",
+            "stack.3dIntro":
+              "Od produkcyjnych assetów do gier i proceduralnych biomów po cyfrowe bliźniaki w OpenUSD i podgląd real-time.",
+            "stack.3d1.title": "Modelowanie i narzędzia proceduralne",
+            "stack.3d1.desc":
+              "Modele w Blenderze tworzone od podstaw i z referencji, tereny w Gaea oraz narzędzia HDA w Houdini.",
+            "stack.3d1.meta": "Blender · Houdini · Gaea",
+            "stack.3d2.title": "Materiały PBR i kompresja tekstur",
+            "stack.3d2.desc":
+              "Baking normal map, poprawki UV i tekstury PBR w Substance 3D Painter oraz kompresja NVIDIA RTX NTC dla skanów.",
+            "stack.3d2.meta": "Substance 3D · RTX NTC",
+            "stack.3d3.title": "Budżet runtime i warstwy OpenUSD",
+            "stack.3d3.desc":
+              "Siatki low-poly, poziomy LOD, collision meshes oraz warstwowa kompozycja scen i adnotacji w standardzie OpenUSD.",
+            "stack.3d3.meta": "Simplicity Games · Nequ3D",
+            "stack.3d4.title": "Silniki 3D i własny rendering",
+            "stack.3d4.desc":
+              "Integracja w Unity i Unreal Engine 5, własny renderer C++/OpenGL oraz hybrydowy podgląd Mesh / 3DGS w WebGL2.",
+            "stack.3d4.meta": "Unity · UE5 · GRATS",
             "projects.eyebrow": "Wybrane projekty",
             "projects.title": "Systemy, automatyzacje, renderery i symulacje.",
             "projects.lead":
@@ -3765,12 +3886,12 @@ import gratImg from "../assets/grat.png";
             "project.sand.impact":
               "Pokazuje myślenie o symulacji, wydajności obliczeń i wiarygodnym zachowaniu systemu w ruchu.",
             "project.nequ3d.summary":
-              "Platforma analityczna i przetwarzająca dane reality capture do scen OpenUSD z wykorzystaniem kompresji NVIDIA RTX Neural Texture Compression.",
+              "Przekształca skany budynków z Reality Scan w cyfrowego bliźniaka renowacji (OpenUSD Digital Twin) z hybrydowym podglądem Mesh/3DGS i kompresją NVIDIA RTX NTC.",
             "project.nequ3d.role": "OpenUSD Edge-to-Core Pipeline",
             "project.nequ3d.constraint":
-              "Przetwarzanie danych ze skanowania przestrzennego (LiDAR) wymaga optymalizacji pamięci, wydajnego backendu i narzędzi analitycznych offline.",
+              "Gęste skany 3D wnętrz wymagają dużej redukcji zużycia VRAM, kontroli integralności plików i lokalnej analizy bez wysyłania wrażliwych danych do chmurowych API.",
             "project.nequ3d.impact":
-              "Prezentuje architekturę systemów 3D: backend w Go, przetwarzanie OpenUSD/Python, analitykę w Wails i lokalne wsparcie LLM do raportowania.",
+              "Łączy aplikację desktopową Go/Wails (pomiary, przekroje XYZ, warstwy adnotacji USD) z kontenerem GPU w Pythonie/gRPC, MinIO oraz lokalnym agentem Ollama i eksportem do Omniverse Kit.",
             "project.oentike.summary":
               "Lokalny asystent warunków na grzyby dla polskich lasów: wyjaśnialne oceny, ogólna mapa sezonowa oraz atlas offline.",
             "project.oentike.role": "Full-Stack Development",
@@ -3895,28 +4016,51 @@ import gratImg from "../assets/grat.png";
             "stack.eyebrow": "Skills / Stack",
             "stack.title": "Go, Cloud, Automatisierung, APIs und 3D-Tools.",
             "stack.lead":
-              "Go, Blender, UE5, Unity, Houdini, AWS, n8n, Gaea, Quixel und Substance 3D Painter.",
+              "Werkzeuge aus meinen Projekten — von Backend-Services, Containern und Automatisierung bis zu Echtzeit-3D-Assets und OpenUSD.",
             "stack.cloud": "Cloud",
             "stack.automation": "Automatisierung",
             "stack.backend": "Backend / Systeme",
-            "stack.data": "Daten / APIs",
+            "stack.data": "Daten / Observability",
             "stack.graphics": "Runtime-Grafik",
             "stack.academic": "Akademischer Bereich",
-            "stack.projectEvidence": "Projektbeleg",
-            "stack.strong": "Stark",
-            "stack.workflowDepth": "Workflow-Tiefe",
-            "stack.active": "Aktiv",
-            "stack.systemsRange": "Systembreite",
-            "stack.broad": "Breit",
-            "stack.integrationProof": "Integration",
-            "stack.live": "Praxis",
-            "stack.productionGrounding": "Produktion",
-            "stack.verified": "Belegt",
-            "stack.learningVelocity": "Lernen",
-            "stack.ongoing": "Laufend",
-            "stack.mapTitle": "Infrastrukturkarte",
-            "stack.mapCopy":
-              "Go-Services, AWS/n8n-Automatisierung, API-Integration und kostenbewusste Entscheidungen mit FinOps-Denken.",
+            "stack.tabInfra": "Backend / Cloud",
+            "stack.tab3d": "3D / OpenUSD",
+            "stack.infraIntro":
+              "Wie ich Backend-Services, Workflow-Automatisierung, Container-Deployments und Kostenkontrolle in Projekten verbinde.",
+            "stack.infra1.title": "Services & Datenverarbeitung",
+            "stack.infra1.desc":
+              "Go- und Python-Backends für REST / gRPC, Marktdaten und räumliche Abfragen in PostGIS.",
+            "stack.infra1.meta": "Gix · Oentike · Nequ3D",
+            "stack.infra2.title": "Prozessautomatisierung & lokale KI",
+            "stack.infra2.desc":
+              "n8n-Workflows, RAG-Abgleich über Produktkataloge und lokale Ollama-Agenten für sensible Daten.",
+            "stack.infra2.meta": "SmartOffer · Nequ3D",
+            "stack.infra3.title": "Container & Cloud-Laufzeit",
+            "stack.infra3.desc":
+              "Docker-Workloads, Kubernetes-Cluster sowie passend dimensionierte Umgebungen auf AWS und DigitalOcean.",
+            "stack.infra3.meta": "AWS · K8s · Docker",
+            "stack.infra4.title": "Observability & FinOps",
+            "stack.infra4.desc":
+              "Metriken und Logs mit Prometheus, Grafana, Loki und Datadog kombiniert mit FOCUS-FinOps-Kostenkontrolle.",
+            "stack.infra4.meta": "Gix · Honeypot",
+            "stack.3dIntro":
+              "Von produktionsreifen Game-Assets und prozeduralen Biomen bis zu OpenUSD Digital Twins und Echtzeit-Viewern.",
+            "stack.3d1.title": "Modellierung & prozedurale Tools",
+            "stack.3d1.desc":
+              "3D-Modelle in Blender, Gaea-Terrains und Houdini-HDA-Werkzeuge für prozedurale Umgebungen.",
+            "stack.3d1.meta": "Blender · Houdini · Gaea",
+            "stack.3d2.title": "PBR-Materialien & Texturkompression",
+            "stack.3d2.desc":
+              "Normal-Map-Baking, UV-Optimierung und PBR-Texturen in Substance 3D Painter sowie NVIDIA RTX NTC für Scans.",
+            "stack.3d2.meta": "Substance 3D · RTX NTC",
+            "stack.3d3.title": "Runtime-Budgets & OpenUSD-Layer",
+            "stack.3d3.desc":
+              "Low-Poly-Topologie, LOD-Stufen, Collision Meshes und geschichtete OpenUSD-Szenen mit Annotationen.",
+            "stack.3d3.meta": "Simplicity Games · Nequ3D",
+            "stack.3d4.title": "Engines & eigenes Rendering",
+            "stack.3d4.desc":
+              "Integration in Unity und Unreal Engine 5, ein C++/OpenGL-Renderer sowie hybride Mesh/3DGS-WebGL2-Ansichten.",
+            "stack.3d4.meta": "Unity · UE5 · GRATS",
             "projects.eyebrow": "Ausgewählte Projekte",
             "projects.title":
               "Systeme, Automatisierung, Renderer und Simulationen.",
@@ -3963,12 +4107,12 @@ import gratImg from "../assets/grat.png";
             "project.sand.impact":
               "Zeigt Simulationsdenken, Recheneffizienz und glaubwürdiges Verhalten in Bewegung.",
             "project.nequ3d.summary":
-              "Eine Analyseplattform, die Reality-Capture-Daten mit NVIDIA RTX Neural Texture Compression in OpenUSD-Szenen verarbeitet.",
+              "Verwandelt Reality-Scan-Aufnahmen in einen OpenUSD Building Renovation Digital Twin mit hybrider Mesh/3DGS-Ansicht und NVIDIA RTX Neural Texture Compression.",
             "project.nequ3d.role": "OpenUSD Edge-to-Core Pipeline",
             "project.nequ3d.constraint":
-              "Die Verarbeitung räumlicher Scandaten (LiDAR) erfordert Speicheroptimierung, ein leistungsstarkes Backend und Offline-Analysetools.",
+              "Dichte 3D-Gebäudescans erfordern starke VRAM-Reduktion, überprüfbare Dateiintegrität und lokale Analyse ohne Versand sensibler Innenraumdaten an Cloud-APIs.",
             "project.nequ3d.impact":
-              "Zeigt die Architektur von 3D-Systemen: Go-Backend, OpenUSD/Python-Verarbeitung, Wails-Analyse und lokale LLM-Unterstützung für das Reporting.",
+              "Verbindet eine Go/Wails-Desktop-App (Messungen, XYZ-Schnitte, USD-Annotationslayer) mit einem GPU-Python/gRPC-Core, MinIO und einem lokalen Ollama-Renovierungsagenten samt Omniverse-Kit-Export.",
             "project.oentike.summary":
               "Lokaler Pilz-Bedingungs-Helfer für polnische Wälder: nachvollziehbare Bewertungen, eine grobe saisonale Karte und ein Offline-Atlas.",
             "project.oentike.role": "Full-Stack Development",

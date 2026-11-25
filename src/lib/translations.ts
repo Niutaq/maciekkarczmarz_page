@@ -72,18 +72,19 @@ export const translations = {
       },
       nequ3d: {
         title: "Nequ3D",
-        role: "Reality capture telemetry pipeline",
+        role: "OpenUSD Edge-to-Core Pipeline",
         constraint:
-          "Ogromne ilości danych ze skaningu 3D i mapowania mobilnego muszą być efektywnie przetwarzane i wizualizowane.",
-        desc: "Pipeline przetwarzania danych telemetrycznych z mapowania mobilnego. Wykorzystuje Go, Python oraz technologie NVIDIA Omniverse (OpenUSD, RTX Neural Texture Compression).",
+          "Gęste skany 3D wnętrz wymagają dużej redukcji zużycia VRAM, kontroli integralności plików i lokalnej analizy bez wysyłania danych do chmury.",
+        desc: "Przekształca skany budynków z Reality Scan w cyfrowego bliźniaka renowacji (OpenUSD Digital Twin) z hybrydowym podglądem Mesh/3DGS i kompresją NVIDIA RTX NTC.",
         impact:
-          "Pokazuje integrację nowoczesnych standardów (OpenUSD) i umiejętność optymalizacji dużych zbiorów danych geometrycznych.",
+          "Łączy aplikację desktopową Go/Wails (pomiary, przekroje XYZ, warstwy adnotacji USD) z kontenerem GPU w Pythonie/gRPC, MinIO oraz lokalnym agentem Ollama i eksportem do Omniverse Kit.",
         tech: [
           "Go",
+          "Wails",
           "Python",
           "OpenUSD",
-          "Omniverse",
-          "3D Data",
+          "RTX NTC",
+          "Ollama",
         ],
       },
       grats: {
@@ -310,18 +311,19 @@ export const translations = {
       },
       nequ3d: {
         title: "Nequ3D",
-        role: "Reality capture telemetry pipeline",
+        role: "OpenUSD Edge-to-Core Pipeline",
         constraint:
-          "Massive amounts of mobile mapping data must be rapidly processed and optimized for real-time visualization.",
-        desc: "Processing pipeline designed for mobile mapping and reality capture telemetry, leveraging Go, Python, and NVIDIA Omniverse technologies (OpenUSD + RTX Neural Texture Compression).",
+          "Dense 3D building scans require heavy VRAM reduction, verifiable file integrity, and local-first analysis without sending interior captures to cloud APIs.",
+        desc: "Turns Reality Scan captures into an OpenUSD Building Renovation Digital Twin with hybrid Mesh/3DGS inspection and NVIDIA RTX Neural Texture Compression.",
         impact:
-          "Shows integration of cutting-edge technologies (OpenUSD) and optimization of massive 3D scanning datasets.",
+          "Combines a Go/Wails desktop viewer (measurements, XYZ sections, USD annotation layers) with a GPU Python/gRPC core, MinIO storage, and a local Ollama renovation agent with Omniverse Kit export.",
         tech: [
           "Go",
+          "Wails",
           "Python",
           "OpenUSD",
-          "Omniverse",
-          "3D Data",
+          "RTX NTC",
+          "Ollama",
         ],
       },
       grats: {
