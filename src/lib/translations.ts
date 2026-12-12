@@ -15,7 +15,7 @@ export const translations = {
       eyebrow: "Go / Chmura / Grafika",
       title: "Maciej Karczmarz",
       description:
-        "Łączę Go z narzędziami 3D, patrząc na wydajność i koszt obliczeń po obu stronach pipeline'u.",
+        "Łączę Go z narzędziami 3D i Digital Twin, patrząc na wydajność i koszt obliczeń po obu stronach pipeline'u.",
       primary_cta: "Projekty",
       secondary_cta: "Pobierz CV",
       contact_cta: "Kontakt",
@@ -36,6 +36,7 @@ export const translations = {
         { label: "Backend", value: "Go" },
         { label: "Chmura", value: "AWS / n8n / FinOps" },
         { label: "3D", value: "Blender / UE5 / Unity / Houdini" },
+        { label: "Digital Twin", value: "OpenUSD / Reality Scan" },
       ],
     },
     projects: {
@@ -253,7 +254,7 @@ export const translations = {
       eyebrow: "Go / Cloud / Graphics",
       title: "Maciej Karczmarz",
       description:
-        "I connect Go with 3D tools, focusing on performance and compute cost across both sides of the pipeline.",
+        "I connect Go with 3D tools and Digital Twin pipelines, focusing on performance and compute cost across both sides.",
       primary_cta: "Projects",
       secondary_cta: "Download CV",
       contact_cta: "Contact",
@@ -274,6 +275,7 @@ export const translations = {
         { label: "Backend", value: "Go" },
         { label: "Cloud", value: "AWS / n8n / FinOps" },
         { label: "3D", value: "Blender / UE5 / Unity / Houdini" },
+        { label: "Digital Twin", value: "OpenUSD / Reality Scan" },
       ],
     },
     projects: {
