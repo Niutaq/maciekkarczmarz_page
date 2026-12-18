@@ -9,6 +9,7 @@ import honeypotImg from "../assets/honeypot.png";
 import sandSimulationImg from "../assets/sand-simulation.png";
 import gratsImg from "../assets/grats.png";
 import gratImg from "../assets/grat.png";
+import mkLogoImg from "../assets/mk-logo.png";
 ---
 <!doctype html>
 <html lang="en">
@@ -47,15 +48,15 @@ import gratImg from "../assets/grat.png";
       content="https://maciekkarczmarz.page/preview.png"
     />
 
-    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=5" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=6" />
     <link
       rel="icon"
       type="image/png"
       sizes="32x32"
-      href="/icon-dark-32x32.png?v=5"
+      href="/icon-dark-32x32.png?v=6"
     />
-    <link rel="shortcut icon" href="/favicon.ico?v=5" />
-    <link rel="apple-touch-icon" href="/apple-icon.png?v=5" />
+    <link rel="shortcut icon" href="/favicon.ico?v=6" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png?v=6" />
     <title>Maciej Karczmarz | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -102,17 +103,19 @@ import gratImg from "../assets/grat.png";
         --primary-container: #5C2F0B;
         --on-primary-container: #FFD9B8;
         --inverse-primary: #944A08;
-        --secondary: #9CAF88;
-        --on-secondary: #1E2B16;
-        --secondary-container: #33422A;
-        --on-secondary-container: #DCE7D3;
+        --secondary: #5FA3B3;
+        --on-secondary: #0F2329;
+        --secondary-container: #1A323B;
+        --on-secondary-container: #D4E8EE;
         --tertiary: #E6D7C3;
         --on-tertiary: #3A2B1D;
         --tertiary-container: #4A3525;
         --on-tertiary-container: #F8F1E7;
         --walnut: #4A3525;
         --sand: #E6D7C3;
-        --sage: #9CAF88;
+        --sage: #5FA3B3;
+        --accent-slate: #152D3D;
+        --accent-teal: #5FA3B3;
         --amber-orange: #D97724;
         --error: #FFB4AB;
         --on-error: #690005;
@@ -146,8 +149,8 @@ import gratImg from "../assets/grat.png";
         --margin-desktop: 64px;
         --max-width: 1440px;
 
-        --glow-bronze: 0 0 24px rgba(156, 175, 136, 0.15);
-        --glow-amber: 0 0 18px rgba(213, 221, 162, 0.18);
+        --glow-bronze: 0 0 26px rgba(95, 163, 179, 0.13);
+        --glow-amber: 0 0 20px rgba(217, 119, 36, 0.16);
         --border-subtle: 1px solid var(--outline-variant);
         --border-active: 1px solid var(--primary-container);
         --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
@@ -179,23 +182,25 @@ import gratImg from "../assets/grat.png";
         --primary-container: #FFE5CE;
         --on-primary-container: #3D1900;
         --inverse-primary: #FFB680;
-        --secondary: #587046;
+        --secondary: #2B6D7E;
         --on-secondary: #FFFFFF;
-        --secondary-container: #DCE8D3;
-        --on-secondary-container: #16240E;
+        --secondary-container: #DCE9ED;
+        --on-secondary-container: #132E36;
         --tertiary: #4A3525;
         --on-tertiary: #FFFFFF;
         --tertiary-container: #E6D7C3;
         --on-tertiary-container: #26180E;
         --walnut: #4A3525;
         --sand: #E6D7C3;
-        --sage: #587046;
+        --sage: #2B6D7E;
+        --accent-slate: #234152;
+        --accent-teal: #2B6D7E;
         --amber-orange: #C96715;
         --background: #FAF6F0;
         --on-background: #2E1F14;
         --surface-variant: #E8DDCE;
-        --glow-bronze: 0 0 24px rgba(74, 53, 37, 0.1);
-        --glow-amber: 0 0 18px rgba(201, 103, 21, 0.14);
+        --glow-bronze: 0 0 24px rgba(43, 109, 126, 0.10);
+        --glow-amber: 0 0 18px rgba(201, 103, 21, 0.13);
       }
 
       * {
@@ -240,7 +245,11 @@ import gratImg from "../assets/grat.png";
       }
 
       html[data-theme="light"] .workflow-head {
-        background: rgba(230, 215, 195, 0.28);
+        background: linear-gradient(
+          90deg,
+          rgba(201, 103, 21, 0.055),
+          rgba(43, 109, 126, 0.055)
+        );
       }
 
       html[data-theme="light"] .workflow-step {
@@ -248,13 +257,30 @@ import gratImg from "../assets/grat.png";
         border-color: var(--outline-variant);
       }
 
+      html[data-theme="light"] .workflow-step:hover {
+        border-color: rgba(43, 109, 126, 0.38);
+      }
+
       html[data-theme="light"] .workflow-meta {
-        background: rgba(201, 103, 21, 0.08);
-        border-color: rgba(201, 103, 21, 0.26);
+        color: var(--secondary);
+        background: rgba(43, 109, 126, 0.08);
+        border-color: rgba(43, 109, 126, 0.24);
+      }
+
+      html[data-theme="light"] .timeline-date {
+        color: var(--secondary);
+        background: rgba(43, 109, 126, 0.08);
+        border-color: rgba(43, 109, 126, 0.26);
       }
 
       html[data-theme="light"] .chip {
         background: rgba(201, 103, 21, 0.08);
+      }
+
+      html[data-theme="light"] .chip:hover {
+        border-color: rgba(43, 109, 126, 0.42);
+        color: var(--secondary);
+        background: rgba(43, 109, 126, 0.09);
       }
 
       html[data-theme="light"] .project-media {
@@ -275,7 +301,11 @@ import gratImg from "../assets/grat.png";
       }
 
       html[data-theme="light"] .wordmark-mark {
-        background: var(--surface-bright);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.96),
+          rgba(220, 233, 237, 0.45)
+        );
         border-color: var(--outline-variant);
         color: var(--primary);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -445,13 +475,20 @@ import gratImg from "../assets/grat.png";
         background:
           linear-gradient(
             135deg,
-            rgba(217, 119, 36, 0.18),
-            rgba(29, 27, 26, 0.72)
+            rgba(217, 119, 36, 0.15),
+            rgba(95, 163, 179, 0.14)
           ),
           var(--surface-container-low);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.06),
           var(--glow-bronze);
+      }
+
+      .wordmark-mark img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        display: block;
       }
 
       .wordmark-text {
@@ -514,10 +551,10 @@ import gratImg from "../assets/grat.png";
         left: 12px;
         right: 12px;
         bottom: 6px;
-        height: 1px;
+        height: 1.5px;
         transform: scaleX(0);
         transform-origin: left;
-        background: var(--primary-container);
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
         transition: transform 180ms var(--ease-premium);
       }
 
@@ -671,7 +708,7 @@ import gratImg from "../assets/grat.png";
       .hero .hero-glass {
         border-radius: var(--radius-lg);
         background: rgba(0, 0, 0, 0.58) !important;
-        border: 1px solid rgba(217, 119, 36, 0.3);
+        border: 1px solid rgba(230, 215, 195, 0.16);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.06),
           0 18px 48px rgba(0, 0, 0, 0.28);
@@ -715,8 +752,8 @@ import gratImg from "../assets/grat.png";
 
       html[data-theme="light"] .hero .hero-glass::before {
         background:
-          linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent 30%),
-          linear-gradient(180deg, rgba(201, 103, 21, 0.06), transparent 36%);
+          radial-gradient(circle at 12% 0%, rgba(201, 103, 21, 0.06), transparent 46%),
+          radial-gradient(circle at 92% 100%, rgba(43, 109, 126, 0.055), transparent 48%);
       }
 
       html[data-theme="light"] .hero .button-primary {
@@ -753,8 +790,8 @@ import gratImg from "../assets/grat.png";
 
       .hero .hero-glass::before {
         background:
-          linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 30%),
-          linear-gradient(180deg, rgba(217, 119, 36, 0.08), transparent 36%);
+          radial-gradient(circle at 12% 0%, rgba(217, 119, 36, 0.085), transparent 46%),
+          radial-gradient(circle at 92% 100%, rgba(95, 163, 179, 0.08), transparent 48%);
       }
 
       .hero .button-primary {
@@ -763,12 +800,12 @@ import gratImg from "../assets/grat.png";
         background:
           linear-gradient(180deg, rgba(255, 214, 170, 0.2), transparent 42%),
           linear-gradient(135deg, var(--hero-copper), var(--hero-umber));
-        box-shadow: 0 0 28px rgba(217, 119, 36, 0.35), 0 0 64px rgba(74, 53, 37, 0.25),
+        box-shadow: 0 0 24px rgba(217, 119, 36, 0.26), 0 0 54px rgba(74, 53, 37, 0.22),
           inset 0 1px 0 rgba(255, 237, 223, 0.28);
       }
 
       .hero .button-primary:hover {
-        box-shadow: 0 0 36px rgba(217, 119, 36, 0.45), 0 0 72px rgba(74, 53, 37, 0.35),
+        box-shadow: 0 0 32px rgba(217, 119, 36, 0.34), 0 0 64px rgba(74, 53, 37, 0.28),
           inset 0 1px 0 rgba(255, 237, 223, 0.34);
       }
 
@@ -1029,9 +1066,9 @@ import gratImg from "../assets/grat.png";
         border-radius: inherit;
         background:
           linear-gradient(
-            90deg,
-            transparent,
-            rgba(156, 175, 136, 0.14),
+            120deg,
+            rgba(95, 163, 179, 0.11),
+            rgba(217, 119, 36, 0.06) 55%,
             transparent
           ),
           linear-gradient(rgba(255, 255, 255, 0.035), transparent 18%);
@@ -1318,6 +1355,7 @@ import gratImg from "../assets/grat.png";
       .card::before,
       .project-card::before,
       .timeline-card::before,
+      .workflow-panel::before,
       .skill-card::before,
       .contact-panel::before {
         content: "";
@@ -1326,8 +1364,19 @@ import gratImg from "../assets/grat.png";
         pointer-events: none;
         border-radius: inherit;
         background:
-          linear-gradient(90deg, rgba(255, 255, 255, 0.045), transparent 28%),
-          linear-gradient(180deg, rgba(230, 215, 195, 0.04), transparent 34%);
+          radial-gradient(circle at 0% 0%, rgba(217, 119, 36, 0.05), transparent 44%),
+          radial-gradient(circle at 100% 100%, rgba(95, 163, 179, 0.055), transparent 46%);
+      }
+
+      html[data-theme="light"] .card::before,
+      html[data-theme="light"] .project-card::before,
+      html[data-theme="light"] .timeline-card::before,
+      html[data-theme="light"] .workflow-panel::before,
+      html[data-theme="light"] .skill-card::before,
+      html[data-theme="light"] .contact-panel::before {
+        background:
+          radial-gradient(circle at 0% 0%, rgba(201, 103, 21, 0.04), transparent 46%),
+          radial-gradient(circle at 100% 100%, rgba(43, 109, 126, 0.045), transparent 48%);
       }
 
       .corner-cuts {
@@ -1480,6 +1529,15 @@ import gratImg from "../assets/grat.png";
         font-size: 0.75rem;
         font-weight: 650;
         text-transform: uppercase;
+        transition:
+          border-color 180ms var(--ease-premium),
+          color 180ms var(--ease-premium),
+          background-color 180ms var(--ease-premium);
+      }
+
+      .chip:hover {
+        border-color: rgba(95, 163, 179, 0.5);
+        color: var(--secondary);
       }
 
       .capability {
@@ -1532,7 +1590,11 @@ import gratImg from "../assets/grat.png";
         gap: 12px;
         padding: 14px 20px;
         border-bottom: 1px solid var(--outline-variant);
-        background: rgba(15, 14, 13, 0.28);
+        background: linear-gradient(
+          90deg,
+          rgba(217, 119, 36, 0.06),
+          rgba(95, 163, 179, 0.07)
+        );
       }
 
       .workflow-body {
@@ -1569,7 +1631,7 @@ import gratImg from "../assets/grat.png";
       }
 
       .workflow-step:hover {
-        border-color: rgba(217, 119, 36, 0.5);
+        border-color: rgba(95, 163, 179, 0.44);
         transform: translateX(2px);
       }
 
@@ -1614,9 +1676,9 @@ import gratImg from "../assets/grat.png";
         align-self: center;
         padding: 5px 10px;
         border-radius: var(--radius-default);
-        border: 1px solid rgba(217, 119, 36, 0.3);
-        background: rgba(217, 119, 36, 0.08);
-        color: var(--primary);
+        border: 1px solid rgba(95, 163, 179, 0.30);
+        background: rgba(95, 163, 179, 0.09);
+        color: var(--secondary);
         font-family: var(--font-mono);
         font-size: 0.7rem;
         font-weight: 600;
@@ -1639,7 +1701,8 @@ import gratImg from "../assets/grat.png";
         background: linear-gradient(
           180deg,
           transparent,
-          rgba(230, 215, 195, 0.46),
+          rgba(217, 119, 36, 0.36) 28%,
+          rgba(95, 163, 179, 0.38) 72%,
           transparent
         );
       }
@@ -1670,17 +1733,36 @@ import gratImg from "../assets/grat.png";
         opacity: 0;
         background: radial-gradient(
           circle at var(--mx) var(--my),
-          rgba(230, 215, 195, 0.16),
-          transparent 34%
+          rgba(217, 119, 36, 0.11),
+          rgba(95, 163, 179, 0.065) 26%,
+          transparent 48%
         );
         transition: opacity 180ms var(--ease-premium);
       }
 
+      html[data-theme="light"] .project-card::after {
+        background: radial-gradient(
+          circle at var(--mx) var(--my),
+          rgba(201, 103, 21, 0.07),
+          rgba(43, 109, 126, 0.05) 26%,
+          transparent 48%
+        );
+      }
+
       .project-card:hover {
-        border-color: var(--primary-container);
+        border-color: rgba(95, 163, 179, 0.36);
         box-shadow:
-          0 0 28px rgba(217, 119, 36, 0.14),
+          0 12px 32px rgba(21, 45, 61, 0.18),
+          0 0 24px rgba(217, 119, 36, 0.10),
           inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      }
+
+      html[data-theme="light"] .project-card:hover {
+        border-color: rgba(43, 109, 126, 0.32);
+        box-shadow:
+          0 10px 28px rgba(35, 65, 82, 0.08),
+          0 0 20px rgba(201, 103, 21, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 1);
       }
 
       .project-card:hover::after {
@@ -1725,8 +1807,22 @@ import gratImg from "../assets/grat.png";
         inset: 0;
         pointer-events: none;
         background:
-          linear-gradient(180deg, transparent, rgba(15, 14, 13, 0.28)),
-          linear-gradient(90deg, rgba(217, 119, 36, 0.12), transparent 42%);
+          linear-gradient(180deg, transparent, rgba(15, 14, 13, 0.22)),
+          linear-gradient(
+            135deg,
+            rgba(217, 119, 36, 0.08),
+            transparent 46%,
+            rgba(95, 163, 179, 0.08)
+          );
+      }
+
+      html[data-theme="light"] .project-media::after {
+        background: linear-gradient(
+          135deg,
+          rgba(201, 103, 21, 0.05),
+          transparent 48%,
+          rgba(43, 109, 126, 0.055)
+        );
       }
 
       .project-content {
@@ -1756,7 +1852,12 @@ import gratImg from "../assets/grat.png";
       }
 
       .fact {
-        border-left: 2px solid rgba(217, 119, 36, 0.64);
+        border-left: 2px solid rgba(217, 119, 36, 0.58);
+        border-image: linear-gradient(
+          180deg,
+          rgba(217, 119, 36, 0.62),
+          rgba(95, 163, 179, 0.48)
+        ) 1;
         padding-left: 12px;
       }
 
@@ -1837,11 +1938,11 @@ import gratImg from "../assets/grat.png";
         display: inline-flex;
         min-height: 32px;
         align-items: center;
-        border: 1px solid rgba(217, 119, 36, 0.38);
+        border: 1px solid rgba(95, 163, 179, 0.34);
         border-radius: var(--radius-default);
         padding: 6px 10px;
-        color: var(--primary);
-        background: rgba(217, 119, 36, 0.08);
+        color: var(--secondary);
+        background: rgba(95, 163, 179, 0.09);
         font-family: var(--font-mono);
         font-size: 0.75rem;
         font-weight: 700;
@@ -2382,7 +2483,7 @@ import gratImg from "../assets/grat.png";
     <header class="site-header">
       <nav class="site-nav page-shell" aria-label="Primary navigation">
         <a class="wordmark" href="#home" aria-label="Maciej Karczmarz home">
-          <span class="wordmark-mark">MK</span>
+          <span class="wordmark-mark"><Image src={mkLogoImg} alt="MK" width={24} height={24} loading="eager" /></span>
         </a>
 
         <div class="nav-panel" id="nav-panel">

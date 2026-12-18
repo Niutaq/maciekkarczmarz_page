@@ -14,18 +14,20 @@ uniform float u_time;
 uniform float u_theme; // 0.0 = dark, 1.0 = light
 
 // Portfolio palette
-const vec3 DARK_BASE   = vec3(0.090, 0.067, 0.047); // #17110C
+const vec3 DARK_BASE   = vec3(0.075, 0.067, 0.063); // #131110
 const vec3 LIGHT_BASE  = vec3(0.980, 0.965, 0.941); // #FAF6F0
 const vec3 COPPER      = vec3(0.851, 0.467, 0.141); // #D97724
-const vec3 UMBER       = vec3(0.290, 0.208, 0.145); // #4A3525
-const vec3 SAGE        = vec3(0.612, 0.686, 0.533); // #9CAF88
-const vec3 SAND        = vec3(0.902, 0.843, 0.765); // #E6D7C3
+const vec3 UMBER       = vec3(0.239, 0.169, 0.122); // #3D2B1F
+const vec3 SLATE       = vec3(0.082, 0.176, 0.239); // #152D3D
+const vec3 PETROL      = vec3(0.247, 0.525, 0.600); // #3F8699
+const vec3 SAND        = vec3(0.925, 0.878, 0.812); // #ECE0CF
+const vec3 MIST        = vec3(0.808, 0.886, 0.910); // #CEE2E8
 
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution.xy;
   vec2 vu = (gl_FragCoord.xy * 2.0 - u_resolution.xy) / u_resolution.y;
 
-  float t = u_time * 0.08;
+  float t = u_time * 0.065;
 
   // Domain-warped sines (smooth, organic wave drift)
   vec2 p = vu * 0.85;
@@ -34,23 +36,27 @@ void main() {
 
   float m = 0.5 + 0.5 * sin( p.x * 1.7 + p.y * 1.1 + t * 0.7);
   float n = 0.5 + 0.5 * sin(-p.x * 0.9 + p.y * 2.1 - t * 0.5 + 1.7);
+  float k = 0.5 + 0.5 * sin( p.x * 1.15 - p.y * 1.45 + t * 0.55 + 2.4);
 
-  // Keep center calm for text readability, gentle accents toward edges
-  float sageW   = m * m * mix(0.85, 0.30, st.y);
-  float copperW = n * n * smoothstep(0.25, 1.0, st.y) * smoothstep(0.15, 0.95, st.x);
-  float umberW  = (1.0 - m * 0.5) * (0.4 + 0.6 * st.y);
+  // Keep center calm for text readability, gentle warm/cool accents across opposite corners
+  float umberW  = (1.0 - m * 0.5) * (0.35 + 0.55 * st.y);
+  float slateW  = k * k * (0.35 + 0.65 * (1.0 - st.x)) * (0.30 + 0.70 * (1.0 - st.y));
+  float copperW = n * n * smoothstep(0.20, 1.0, st.y) * smoothstep(0.15, 0.95, st.x);
+  float petrolW = m * k * smoothstep(0.10, 0.92, 1.0 - st.x) * mix(0.85, 0.35, st.y);
 
   // Dark mode composition
-  vec3 darkFx = UMBER * (umberW * 0.32)
-              + COPPER * (copperW * 0.16)
-              + SAGE * (sageW * 0.065);
+  vec3 darkFx = UMBER * (umberW * 0.26)
+              + SLATE * (slateW * 0.36)
+              + COPPER * (copperW * 0.15)
+              + PETROL * (petrolW * 0.105);
   vec3 darkCol = 1.0 - (1.0 - DARK_BASE) * (1.0 - darkFx);
 
-  // Light mode composition (soft warm wash on cream paper)
+  // Light mode composition (layered watercolor washes on warm paper)
   vec3 lightCol = LIGHT_BASE;
-  lightCol = mix(lightCol, SAND,   umberW * 0.35);
-  lightCol = mix(lightCol, COPPER, copperW * 0.09);
-  lightCol = mix(lightCol, SAGE,   sageW * 0.075);
+  lightCol = mix(lightCol, SAND,   umberW * 0.34);
+  lightCol = mix(lightCol, MIST,   slateW * 0.34);
+  lightCol = mix(lightCol, COPPER, copperW * 0.085);
+  lightCol = mix(lightCol, PETROL, petrolW * 0.065);
 
   vec3 col = mix(darkCol, lightCol, u_theme);
 
